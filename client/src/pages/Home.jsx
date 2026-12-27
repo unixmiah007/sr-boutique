@@ -8,6 +8,12 @@ export default function Home() {
   const [categories, setCategories] = useState([]);
   const [featured, setFeatured] = useState([]);
   const [slide, setSlide] = useState(0);
+  const slideCount = content?.heroSlides?.length || 0;
+
+  const goTo = (index) => {
+    if (!slideCount) return;
+    setSlide((index + slideCount) % slideCount);
+  };
 
   useEffect(() => {
     Promise.all([
@@ -24,12 +30,12 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    if (!content?.heroSlides?.length) return undefined;
+    if (!slideCount) return undefined;
     const timer = setInterval(() => {
-      setSlide((current) => (current + 1) % content.heroSlides.length);
+      setSlide((current) => (current + 1) % slideCount);
     }, 6500);
     return () => clearInterval(timer);
-  }, [content]);
+  }, [slideCount]);
 
   if (!content) return <div className="page-loading">Loading the boutique…</div>;
 
@@ -38,7 +44,7 @@ export default function Home() {
   return (
     <div className="home">
       <section className="hero">
-        <img src={hero.image} alt="" />
+        <img src={hero.image} alt="" style={{ objectPosition: hero.imagePosition || 'center 30%' }} />
         <div className="hero-copy">
           <p className="eyebrow">{hero.eyebrow}</p>
           <h1>{hero.title}</h1>
@@ -52,12 +58,18 @@ export default function Home() {
             </Link>
           </div>
         </div>
+        <button className="hero-nav prev" onClick={() => goTo(slide - 1)} aria-label="Previous slide">
+          ‹
+        </button>
+        <button className="hero-nav next" onClick={() => goTo(slide + 1)} aria-label="Next slide">
+          ›
+        </button>
         <div className="hero-dots">
           {content.heroSlides.map((item, index) => (
             <button
               key={item.id}
               className={index === slide ? 'active' : ''}
-              onClick={() => setSlide(index)}
+              onClick={() => goTo(index)}
               aria-label={`Show slide ${index + 1}`}
             />
           ))}
