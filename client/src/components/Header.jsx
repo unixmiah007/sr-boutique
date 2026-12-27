@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { api } from '../api.js';
 import { useStore } from '../context/StoreContext.jsx';
+import SocialLinks from './SocialLinks.jsx';
 
 export default function Header() {
   const { cartCount, wishlist } = useStore();
@@ -65,6 +66,7 @@ export default function Header() {
           <Link to="/cart" className="icon-link" aria-label="Shopping bag">
             Bag{cartCount ? <b>{cartCount}</b> : null}
           </Link>
+          <SocialLinks className="social-header" />
         </div>
       </div>
       <form className="search-mobile" onSubmit={onSearch}>

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../api.js';
+import SocialLinks from './SocialLinks.jsx';
 
 export default function Footer() {
   const [note, setNote] = useState('SR Boutique ships worldwide.');
@@ -19,6 +20,7 @@ export default function Footer() {
             SR <em>Boutique</em>
           </div>
           <p>{note}</p>
+          <SocialLinks className="social-footer" />
         </div>
         <div>
           <h3>Shop</h3>
